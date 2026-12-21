@@ -129,7 +129,7 @@ function home(){
 }
 async function load(){
  try{
-  for(const f of files){const r=await fetch('data/'+f.file);if(!r.ok)throw Error('Не удалось загрузить '+f.file);const d=await r.json();const arr=Array.isArray(d)?d:[d];arr.forEach((p,i)=>pages.push({...p,group:f.group,num:p.title.match(/^\d+/)?.[0]||'',id:f.file==='00-guide.json'?'guide':p.id}));}
+  for(const f of files){const r=await fetch('data/'+f.file);if(!r.ok)throw Error('Не удалось загрузить '+f.file);const d=await r.json();const arr=Array.isArray(d)?d:[d];arr.forEach((p,i)=>pages.push({...p,notionId:(p.id||'').replace(/-/g,''),group:f.group,num:p.title.match(/^\d+/)?.[0]||'',id:f.file==='00-guide.json'?'guide':(p.id||'').replace(/-/g,'')}));}
   home();const hash=decodeURIComponent(location.hash.slice(1));if(hash&&hash!=='guide')openPage(hash);
  }catch(e){content.innerHTML='<div class="empty">Не удалось загрузить документы. Обнови страницу чуть позже.<br><small>'+esc(e.message)+'</small></div>';}
 }
