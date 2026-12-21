@@ -66,7 +66,12 @@ function inline(s){
   return local?'<a href="#'+encodeURIComponent(local.id)+'" data-wiki-link="'+esc(local.id)+'">'+label+'</a>':'<span>'+label+'</span>';
  });
  s=s.replace(/<b>([\s\S]*?)<\/b>/g,"<strong>$1</strong>").replace(/<br\s*\/>/g,"<br>");
- s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+ s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,function(all,label,url){
+  const m=url.match(/\/p\/([a-f0-9-]{32,36})/i);
+  const id=m?m[1].replace(/-/g,""):"";
+  const local=pages.find(function(p){return p.id===id||p.notionId===id;});
+  return local?'<a href="#'+encodeURIComponent(local.id)+'" data-wiki-link="'+esc(local.id)+'">'+label+'</a>':'<span>'+label+'</span>';
+ });
  s=s.replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>").replace(/\*([^*]+)\*/g,"<em>$1</em>");
  return s;
 }
