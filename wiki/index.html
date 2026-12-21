@@ -19,7 +19,7 @@ aside{position:sticky;top:90px;align-self:start;max-height:calc(100vh - 110px);o
 .nav button{display:flex;width:100%;gap:9px;align-items:flex-start;text-align:left;border:0;background:transparent;padding:9px 10px;border-radius:10px;color:#55564e;font:inherit;font-size:13px;line-height:1.35;cursor:pointer}
 .nav button:hover{background:#f3f1e9}.nav button.active{background:var(--green2);color:#3f5b35;font-weight:700}.nav .num{font-size:11px;color:#99998c;min-width:22px;padding-top:1px}
 main{min-width:0}.hero{padding:34px 38px;border-radius:22px;background:linear-gradient(125deg,#e7eedc,#f7e9d8);border:1px solid #e4e3d3;position:relative;overflow:hidden;margin-bottom:22px}
-.hero:after{content:"🐇";position:absolute;right:34px;bottom:-24px;font-size:140px;opacity:.13;transform:rotate(-12deg)}
+.hero:after{content:none}.hero-rabbit{position:absolute;right:28px;bottom:-18px;width:210px;height:210px;object-fit:contain;opacity:.18;filter:grayscale(1)}
 .eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.13em;color:var(--green);font-weight:800}.hero h1{font-size:clamp(28px,4vw,42px);line-height:1.15;margin:8px 0 12px;max-width:680px}.hero p{max-width:690px;color:#66675d;margin:0}
 .content{background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:38px 44px;box-shadow:var(--shadow);min-height:500px}
 .content h1{font-size:30px;line-height:1.25;margin:0 0 8px}.content h2{font-size:22px;margin:34px 0 12px;padding-bottom:8px;border-bottom:1px solid var(--line)}.content h3{font-size:17px;margin:26px 0 8px}
@@ -29,12 +29,12 @@ main{min-width:0}.hero{padding:34px 38px;border-radius:22px;background:linear-gr
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;margin-top:24px}.card{padding:17px 18px;border:1px solid var(--line);border-radius:14px;background:#fffefa;transition:.18s}.card:hover{transform:translateY(-2px);box-shadow:var(--shadow);text-decoration:none}.card strong{display:block;color:var(--ink);font-size:14px}.card span{font-size:12px;color:var(--muted)}
 .empty{padding:35px;text-align:center;color:var(--muted)}.footer{text-align:center;color:#969487;font-size:12px;padding:22px}
 .mobile-menu{display:none}
-@media(max-width:850px){.layout{grid-template-columns:1fr;padding:16px 14px 45px;gap:14px}.top{padding:0 16px}.mobile-menu{display:block;border:1px solid var(--line);background:var(--paper);padding:7px 10px;border-radius:9px}.sidebar-wrap{display:none}.sidebar-wrap.open{display:block}aside{position:static;max-height:55vh}.hero{padding:26px 23px}.hero:after{right:4px;font-size:95px}.content{padding:25px 22px}.cards{grid-template-columns:1fr}}
+@media(max-width:850px){.layout{grid-template-columns:1fr;padding:16px 14px 45px;gap:14px}.top{padding:0 16px}.mobile-menu{display:block;border:1px solid var(--line);background:var(--paper);padding:7px 10px;border-radius:9px}.sidebar-wrap{display:none}.sidebar-wrap.open{display:block}aside{position:static;max-height:55vh}.hero{padding:26px 23px}.hero-rabbit{right:0;width:125px;height:125px}.content{padding:25px 22px}.cards{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
 <header class="top">
-  <div class="brand"><div style="font-size:29px">🐰</div><div>Рэббитс<small>Game Design Wiki</small></div></div>
+  <div class="brand"><img src="../assets/app-icon.webp" alt=""><div>Рэббитс<small>Game Design Wiki</small></div></div>
   <div style="display:flex;gap:12px;align-items:center"><button class="mobile-menu" id="menuBtn">☰ Разделы</button><a class="back" href="../">← На сайт игры</a></div>
 </header>
 <div class="layout">
@@ -43,7 +43,7 @@ main{min-width:0}.hero{padding:34px 38px;border-radius:22px;background:linear-gr
     <div class="nav" id="nav"></div>
   </aside></div>
   <main>
-    <section class="hero"><div class="eyebrow">Rabbitz · документация проекта</div><h1>Игровая энциклопедия</h1><p>Правила, системы и технические решения игры в одном месте. Выбирай раздел в меню или найди нужную механику через поиск.</p></section>
+    <section class="hero"><img class="hero-rabbit" src="../assets/rabbit-03.webp" alt="" aria-hidden="true"><div class="eyebrow">Rabbitz · документация проекта</div><h1>Игровая энциклопедия</h1><p>Правила, системы и технические решения игры в одном месте. Выбирай раздел в меню или найди нужную механику через поиск.</p></section>
     <article class="content" id="content"><div class="empty">Загружаю документацию…</div></article>
     <div class="footer">Rabbitz · Game Design Document · Локальная статическая wiki</div>
   </main>
@@ -59,10 +59,15 @@ const nav=document.getElementById('nav'), content=document.getElementById('conte
 let pages=[],activeId='';
 function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
 function inline(s){
- s=s.replace(/<mention url="([^"]+)">([\s\S]*?)<\/mention>/g,'<a href="$1" target="_blank" rel="noopener">$2</a>');
- s=s.replace(/<b>([\s\S]*?)<\/b>/g,'<strong>$1</strong>').replace(/<br\s*\/>/g,'<br>');
- s=s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
- s=s.replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>');
+ s=s.replace(/<mention url="([^"]+)">([\\s\\S]*?)<\\/mention>/g,function(all,url,label){
+  const m=url.match(/\\/p\\/([a-f0-9-]{32,36})/i);
+  const id=m?m[1].replace(/-/g,""):"";
+  const local=pages.find(function(p){return p.id===id;});
+  return local?'<a href="#'+encodeURIComponent(local.id)+'" data-wiki-link="'+esc(local.id)+'">'+label+'</a>':'<span>'+label+'</span>';
+ });
+ s=s.replace(/<b>([\\s\\S]*?)<\\/b>/g,"<strong>$1</strong>").replace(/<br\\s*\\/>/g,"<br>");
+ s=s.replace(/\\[([^\\]]+)\\]\\((https?:\\/\\/[^)]+)\\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>');
+ s=s.replace(/\\*\\*([^*]+)\\*\\*/g,"<strong>$1</strong>").replace(/\\*([^*]+)\\*/g,"<em>$1</em>").replace(/`([^`]+)`/g,"<code>$1</code>");
  return s;
 }
 function renderMd(md){
@@ -128,7 +133,8 @@ async function load(){
   home();const hash=decodeURIComponent(location.hash.slice(1));if(hash&&hash!=='guide')openPage(hash);
  }catch(e){content.innerHTML='<div class="empty">Не удалось загрузить документы. Обнови страницу чуть позже.<br><small>'+esc(e.message)+'</small></div>';}
 }
-search.addEventListener('input',()=>drawNav(search.value));
+search.addEventListener("input",()=>drawNav(search.value));
+document.addEventListener("click",function(e){const a=e.target.closest("[data-wiki-link]");if(a){e.preventDefault();openPage(a.dataset.wikiLink);}});
 document.getElementById('menuBtn').onclick=()=>document.getElementById('sidebarWrap').classList.toggle('open');
 load();
 </script>
