@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f6f1e7">
+<title>Rabbitz — Итоговая документация проекта</title>
+<style>
+:root{--bg:#f6f1e7;--paper:#fffdf8;--ink:#35352f;--muted:#77776c;--green:#647d52;--green2:#e8efdf;--line:#e7e0d3;--shadow:0 12px 36px #53452a12}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Rubik,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+header{height:66px;background:#fffdf8ed;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(22px,calc((100vw - 1100px)/2));position:sticky;top:0;backdrop-filter:blur(12px)}
+.brand{font-weight:800;display:flex;align-items:center;gap:11px}.brand img{width:38px;height:38px;object-fit:contain}.brand small{display:block;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;line-height:1.2}
+header a{font-size:14px;font-weight:650}
+main{max-width:1100px;margin:0 auto;padding:42px 22px 70px}
+.hero{padding:42px;border-radius:24px;background:linear-gradient(125deg,#e7eedc,#f7e9d8);border:1px solid #e4e3d3;position:relative;overflow:hidden}
+.eyebrow{font-size:11px;text-transform:uppercase;letter-spacing:.14em;color:var(--green);font-weight:800}
+h1{font-size:clamp(30px,5vw,48px);line-height:1.12;margin:10px 0 15px;max-width:760px}
+.hero p{max-width:760px;color:#626358;margin:0;font-size:17px}
+.meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}.tag{padding:5px 11px;background:#fff9;border:1px solid #ffffffa6;border-radius:30px;font-size:12px;font-weight:650}
+h2{font-size:23px;margin:36px 0 14px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}
+.card{display:block;padding:22px;border:1px solid var(--line);border-radius:17px;background:var(--paper);box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
+.card:hover{transform:translateY(-3px);text-decoration:none;box-shadow:0 16px 38px #53452a1c}
+.icon{font-size:24px}.card h3{margin:9px 0 5px;color:var(--ink);font-size:17px}.card p{margin:0;color:var(--muted);font-size:14px}.action{display:inline-block;margin-top:14px;font-size:13px;font-weight:750}
+.note{margin-top:24px;padding:17px 20px;background:#f0f3e9;border:1px solid #dfe7d5;border-radius:14px;color:#555d4e;font-size:14px}
+footer{text-align:center;color:#969487;font-size:12px;padding:30px 0 0}
+@media(max-width:680px){main{padding:22px 14px 45px}.hero{padding:28px 23px}.grid{grid-template-columns:1fr}header{padding:0 15px}}
+</style>
+</head>
+<body>
+<header>
+ <div class="brand"><img src="../assets/app-icon.webp" alt=""><div>Рэббитс<small>Rabbitz · Project</small></div></div>
+ <a href="./">Открыть Wiki →</a>
+</header>
+<main>
+ <section class="hero">
+  <div class="eyebrow">Итоговая документация проекта</div>
+  <h1>Rabbitz — уютная idle-ферма кроликов</h1>
+  <p>Rabbitz — игра о развитии собственной фермы: игрок выращивает кроликов, собирает коллекцию скинов, развивает огород и отправляет питомцев в экспедиции. Пассивный прогресс продолжается, пока игрок отсутствует, а активные действия помогают ускорить развитие.</p>
+  <div class="meta"><span class="tag">Idle / Clicker / Casual</span><span class="tag">Unity 2D</span><span class="tag">Игровой проект</span></div>
+ </section>
+ <h2>Материалы проекта</h2>
+ <section class="grid">
+  <a class="card" href="https://pineappstrudio.itch.io/rabbits" target="_blank" rel="noopener"><span class="icon">🎮</span><h3>Проект на itch.io</h3><p>Страница проекта на цифровой площадке.</p><span class="action">Открыть страницу →</span></a>
+  <a class="card" href="./#concept"><span class="icon">📝</span><h3>Концепт-документ</h3><p>Концепция, целевая аудитория, игровой цикл, ключевые системы и рамки проекта.</p><span class="action">Открыть концепт →</span></a>
+  <a class="card" href="./#pitch"><span class="icon">📊</span><h3>Питч-дек</h3><p>Презентация Rabbitz в формате PDF.</p><span class="action">Открыть презентацию →</span></a>
+  <a class="card" href="./"><span class="icon">📚</span><h3>Полный геймдизайн-документ</h3><p>Wiki с системными спецификациями, правилами и описанием механик игры.</p><span class="action">Открыть GDD →</span></a>
+  <a class="card" href="./#projectvideo"><span class="icon">🎬</span><h3>Видео проекта</h3><p>Видеоматериалы Rabbitz на Яндекс Диске.</p><span class="action">Открыть страницу видео →</span></a>
+ </section>
+ <div class="note"><strong>Единая точка входа:</strong> здесь собраны ссылки на основные материалы Rabbitz. Подробная документация и спецификации игровых систем доступны в Wiki.</div>
+ <footer>Rabbitz · Итоговая документация проекта</footer>
+</main>
+</body>
+</html>
