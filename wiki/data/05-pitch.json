@@ -1,0 +1,5 @@
+{
+  "id": "pitch",
+  "title": "Питч-дек Rabbitz",
+  "markdown": "# Питч-дек Rabbitz\n\nКраткая презентация проекта: жанр и аудитория, референсы, high concept, объём контента и план разработки.\n\n<div class=\"pdf-frame\"><iframe src=\"files/rabbitz-pitch-deck.pdf\" title=\"Питч-дек Rabbitz\" loading=\"lazy\"></iframe></div>\n\n<a class=\"download-pdf\" href=\"files/rabbitz-pitch-deck.pdf\" target=\"_blank\" rel=\"noopener\">Открыть PDF в отдельной вкладке</a> · <a class=\"download-pdf\" href=\"files/rabbitz-pitch-deck.pdf\" download>Скачать PDF</a>\n\n## Содержание презентации\n\n1. Команда проекта.\n2. Об игре: жанр, целевая аудитория, движок и платформа.\n3. Референсы: Neko Atsume, Chillquarium, My Singing Monsters и AdVenture Capitalist.\n4. High Concept и ключевые механики.\n5. Количество контента: 4 редкости, 16 постоянных скинов, 48 мест в вольерах, 4 маршрута экспедиций, 6 грядок и 4 вида культур.\n6. Roadmap: концепция, GDD, основные системы, контент, мета, баг-фиксы, баланс и MVP.\n\n**Примечание:** презентация отражает исходную концепцию проекта. Актуальные правила механик описаны в системных спецификациях GDD."
+}
