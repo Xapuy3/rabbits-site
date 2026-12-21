@@ -113,7 +113,7 @@
         <div class="rabbit-tile"><img src="assets/rabbit-16.webp" alt="Легендарные: кролик 16" loading="lazy"></div>
       </div></div>
     </div></section>
-    <section class="download" id="download"><div class="container"><div class="kicker" style="color:#d8f0d2">Твоя ферма уже ждёт</div><h2>Пора знакомиться<br>с <em>ушастой командой.</em></h2><p>«Рэббитс» находится в разработке. Сейчас доступна тестовая Android-сборка версии 0.4.0-alpha.5.</p><div class="actions" style="justify-content:center"><a class="btn btn-primary" id="download-link" href="#" aria-disabled="true">Сборка скоро появится</a><a class="btn btn-secondary" id="itch-link" href="#" aria-disabled="true">Страница itch.io</a></div><p class="download-note" id="download-note">Ссылки на загрузку будут добавлены после публикации сборки.</p></div><img class="download-farmer" src="assets/Фермер.webp" alt="" aria-hidden="true" loading="lazy"></section>
+    <section class="download" id="download"><div class="container"><div class="kicker" style="color:#d8f0d2">Твоя ферма уже ждёт</div><h2>Пора знакомиться<br>с <em>ушастой командой.</em></h2><p>«Рэббитс» находится в разработке. Сейчас доступна тестовая Android-сборка версии 0.4.0-alpha.5.</p><div class="actions" style="justify-content:center"><a class="btn btn-primary" id="download-link" href="#" aria-disabled="true">Сборка скоро появится</a><a class="btn btn-secondary" id="itch-link" href="#" aria-disabled="true">Страница itch.io</a></div><p class="download-note" id="download-note">Скачать игру можно на странице проекта в itch.io.</p></div><img class="download-farmer" src="assets/Фермер.webp" alt="" aria-hidden="true" loading="lazy"></section>
     <section class="section materials" id="materials"><div class="container"><div class="section-head"><div class="kicker">Документы проекта</div><h2>Загляни <em>за кулисы.</em></h2><p class="section-desc">Основные материалы о разработке и концепции игры.</p></div><div class="materials-grid">
       <div class="material"><div><strong>Геймдизайн-документ</strong><small>Актуальная структура и спецификации систем</small></div><a id="gdd-link" href="https://app.notion.com/p/41840c6556f68162b144da01e241dee5" target="_blank" rel="noopener">Открыть</a></div>
       <div class="material"><div><strong>Репозиторий сайта</strong><small>Исходные файлы этой страницы</small></div><a id="github-link" href="https://github.com/Xapuy3/rabbits-site" target="_blank" rel="noopener">GitHub</a></div>
@@ -121,13 +121,13 @@
   </main>
   <footer class="site-footer"><div class="container footer-inner"><a class="footer-brand" href="#top"><img src="assets/app-icon.webp" alt=""> Рэббитс</a><div>© <span id="year"></span> «Рэббитс» · Уют начинается с маленьких лапок.</div><div class="footer-links"><a href="#about">Об игре</a><a href="#features">Особенности</a><a href="#download">Скачать</a></div></div></footer>
   <script>
-    const config={version:"0.4.0-alpha.5",downloadUrl:"",itchUrl:"",gddUrl:"https://app.notion.com/p/41840c6556f68162b144da01e241dee5",githubUrl:"https://github.com/Xapuy3/rabbits-site"};
+    const config={version:"0.4.0-alpha.5",downloadUrl:"https://pineappstrudio.itch.io/rabbits",itchUrl:"https://pineappstrudio.itch.io/rabbits",gddUrl:"https://app.notion.com/p/41840c6556f68162b144da01e241dee5",githubUrl:"https://github.com/Xapuy3/rabbits-site"};
     document.getElementById("year").textContent=new Date().getFullYear();
     const menu=document.querySelector(".menu-btn"),nav=document.querySelector(".nav");
     menu.addEventListener("click",()=>{const open=nav.classList.toggle("open");menu.setAttribute("aria-expanded",String(open));menu.textContent=open?"✕":"☰";});
     nav.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{nav.classList.remove("open");menu.setAttribute("aria-expanded","false");menu.textContent="☰";}));
     const links=[["download-link",config.downloadUrl],["itch-link",config.itchUrl],["gdd-link",config.gddUrl],["github-link",config.githubUrl]];
-    links.forEach(([id,url])=>{const el=document.getElementById(id);if(url){el.href=url;el.removeAttribute("aria-disabled");if(id==="download-link")el.textContent="Скачать для Android ↗";}else if(id==="download-link"||id==="itch-link"){el.removeAttribute("href");el.setAttribute("aria-disabled","true");}});
+    links.forEach(([id,url])=>{const el=document.getElementById(id);if(url){el.href=url;el.removeAttribute("aria-disabled");if(id==="download-link")el.textContent="Скачать игру";}else if(id==="download-link"||id==="itch-link"){el.removeAttribute("href");el.setAttribute("aria-disabled","true");}});
     if(config.downloadUrl||config.itchUrl)document.getElementById("download-note").textContent="Доступная ссылка откроется на странице загрузки.";
   </script>
 </body></html>
